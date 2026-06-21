@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta charset="UTF-8">
+<title>Dashboard de Pobreza en México 2008 - 2018</title>
+
+<script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+
+<script type="text/javascript">
+
+google.charts.load('current', {'packages':['corechart']});
+google.charts.setOnLoadCallback(drawCharts);
+
+function drawCharts() {
+
+    // GRÁFICO 1
+    var data1 = google.visualization.arrayToDataTable([
+        ['Indicador', '2008', '2018'],
+        ['Personas en pobreza (millones)', 49.5, 52.4],
+        ['Porcentaje de población (%)', 44.4, 41.9]
+    ]);
+
+    var options1 = {
+        title: 'Evolución de la pobreza en México',
+        colors: ['#1f77b4', '#4e79a7'],
+        width: 800,
+        height: 400
+    };
+
+    var chart1 = new google.visualization.BarChart(document.getElementById('grafico1'));
+    chart1.draw(data1, options1);
+
+
+    // GRÁFICO 2
+    var data2 = google.visualization.arrayToDataTable([
+        ['Año', 'Porcentaje'],
+        ['2008', 11.0],
+        ['2018', 7.4]
+    ]);
+
+    var options2 = {
+        title: 'Pobreza extrema en México',
+        colors: ['#e15759'],
+        curveType: 'function',
+        legend: { position: 'bottom' },
+        width: 800,
+        height: 400
+    };
+
+    var chart2 = new google.visualization.LineChart(document.getElementById('grafico2'));
+    chart2.draw(data2, options2);
+
+
+    // GRÁFICO 3
+    var data3 = google.visualization.arrayToDataTable([
+        ['Carencia', 'Porcentaje'],
+        ['Rezago educativo', 16.9],
+        ['Acceso a salud', 16.2],
+        ['Seguridad social', 57.3],
+        ['Calidad de vivienda', 11.1],
+        ['Servicios básicos', 19.8],
+        ['Alimentación', 20.4]
+    ]);
+
+    var options3 = {
+        title: 'Carencias sociales en 2018',
+        colors: ['#59a14f'],
+        width: 900,
+        height: 450
+    };
+
+    var chart3 = new google.visualization.ColumnChart(document.getElementById('grafico3'));
+    chart3.draw(data3, options3);
+
+
+    // GRÁFICO 4
+    var data4 = google.visualization.arrayToDataTable([
+        ['Zona', 'Porcentaje'],
+        ['Rural', 55.3],
+        ['Urbana', 37.6]
+    ]);
+
+    var options4 = {
+        title: 'Pobreza en zonas rurales y urbanas',
+        colors: ['#2d6a4f', '#f4a261'],
+        pieHole: 0.4,
+        width: 800,
+        height: 400
+    };
+
+    var chart4 = new google.visualization.PieChart(document.getElementById('grafico4'));
+    chart4.draw(data4, options4);
+
+
+    // GRÁFICO 5
+    var data5 = google.visualization.arrayToDataTable([
+        ['Grupo', 'Porcentaje'],
+        ['Lengua indígena', 74.9],
+        ['No indígena', 39.4],
+        ['Mujeres', 42.4],
+        ['Hombres', 41.4],
+        ['Menores de 18 años', 49.6],
+        ['Adultos mayores', 41.1]
+    ]);
+
+    var options5 = {
+        title: 'Pobreza por grupo poblacional',
+        colors: ['#264653'],
+        width: 900,
+        height: 500
+    };
+
+    var chart5 = new google.visualization.BarChart(document.getElementById('grafico5'));
+    chart5.draw(data5, options5);
+
+}
+
+</script>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background-color:#f8f9fa;
+    margin:20px;
+}
+
+h1{
+    text-align:center;
+    color:#003049;
+}
+
+.grafico{
+    margin-bottom:50px;
+    border:1px solid #dcdcdc;
+    border-radius:10px;
+    background:white;
+    padding:20px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Dashboard de Pobreza en México (2008-2018)</h1>
+
+<div class="grafico">
+    <div id="grafico1"></div>
+</div>
+
+<div class="grafico">
+    <div id="grafico2"></div>
+</div>
+
+<div class="grafico">
+    <div id="grafico3"></div>
+</div>
+
+<div class="grafico">
+    <div id="grafico4"></div>
+</div>
+
+<div class="grafico">
+    <div id="grafico5"></div>
+</div>
+
+</body>
+</html>
